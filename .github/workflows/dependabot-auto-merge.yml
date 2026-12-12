@@ -21,4 +21,9 @@ jobs:
           if [ -z "$PR_NUMBER" ]; then exit 0; fi
           AUTHOR="$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json author --jq '.author.login')"
           if [ "$AUTHOR" != "dependabot[bot]" ]; then exit 0; fi
+          FILES="$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json files --jq '.files[].path')"
+          if printf '%s\n' "$FILES" | grep -Eq '(^|/)Dockerfile([.]|$)'; then
+            echo "Deferring Dockerfile PR until its image workflow succeeds."
+            exit 0
+          fi
           gh pr merge "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --squash

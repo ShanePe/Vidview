@@ -3,6 +3,8 @@ name: Build and Deploy Docker Image
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -13,6 +15,16 @@ env:
   CONTAINER_NAME: vidview
 
 jobs:
+  validate-docker:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Validate Docker image
+        run: docker build --pull --tag vidview:validation .
+
   build-and-push:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
