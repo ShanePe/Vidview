@@ -1,6 +1,6 @@
 {
   "name": "vid-view",
-  "version": "1.0.11",
+  "version": "1.0.12",
   "description": "Folder-based video browser and carousel",
   "main": "server.js",
   "scripts": {
